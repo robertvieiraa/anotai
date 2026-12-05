@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Google Sans", "Roboto", system-ui, sans-serif;
+  --color-surface: #1e1e1e;
+  --color-card: #454545;
+  --color-dialog: #141414;
+  --color-brand: #a35be8;
+}
+
+body {
+  @apply bg-surface text-white antialiased;
+}
