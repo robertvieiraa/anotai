@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { EllipsisVertical, Pencil, Trash2 } from 'lucide-react'
+import { IconeEditar, IconeExcluir, IconeMais } from './Icones'
 
 const ITENS_PREVIEW = 6
 
@@ -74,7 +74,7 @@ export default function PeriodoCard({ periodo, onEditar, onExcluir }) {
             aria-expanded={menuAberto}
             className="-mr-1.5 flex cursor-pointer rounded-full p-1 hover:opacity-80"
           >
-            <EllipsisVertical size={18} />
+            <IconeMais />
           </button>
           {menuAberto && (
             <div className="absolute right-0 bottom-full z-10 mb-1 w-[130px] overflow-hidden rounded-lg border border-white/15 bg-surface shadow-lg">
@@ -87,13 +87,13 @@ export default function PeriodoCard({ periodo, onEditar, onExcluir }) {
                 onClick={acao(onEditar)}
                 className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm hover:opacity-80"
               >
-                <Pencil size={15} /> Editar
+                <IconeEditar size={16} /> Editar
               </button>
               <button
                 onClick={acao(onExcluir)}
                 className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm text-red-500 hover:opacity-80"
               >
-                <Trash2 size={15} /> Excluir
+                <IconeExcluir size={16} /> Excluir
               </button>
             </div>
           )}

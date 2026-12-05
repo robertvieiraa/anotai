@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { ChevronLeft, Plus, Trash2 } from 'lucide-react'
+import { IconeAdicionar, IconeExcluir, IconeVoltar } from '../components/Icones'
 import { usePeriodos } from '../hooks/usePeriodos'
 import MovimentacaoModal from '../components/MovimentacaoModal'
 import ConfirmarExclusaoModal from '../components/ConfirmarExclusaoModal'
@@ -34,13 +34,13 @@ export default function Periodo() {
     <main className="flex min-h-screen flex-col px-4 pt-8 pb-6">
       <BotaoVoltar />
       <div className="flex items-center justify-between gap-3">
-        <h1 className="truncate text-3xl">{periodo.nome}</h1>
+        <h1 className="truncate text-[28px] leading-[35px]">{periodo.nome}</h1>
         <button
           onClick={() => setModal({ modo: 'adicionar' })}
           aria-label="Anotar movimentação"
           className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/25 transition hover:opacity-80"
         >
-          <Plus size={20} />
+          <IconeAdicionar size={22} />
         </button>
       </div>
 
@@ -53,7 +53,7 @@ export default function Periodo() {
               <li key={m.id} className="flex items-center justify-between gap-3 rounded-lg px-3 py-3.5 odd:bg-[#444]/30">
                 <button
                   onClick={() => setModal({ modo: 'editar', mov: m })}
-                  className="min-w-0 flex-1 cursor-pointer text-left text-lg/5 break-words hover:opacity-80"
+                  className="min-w-0 flex-1 cursor-pointer text-left text-base leading-5 break-words hover:opacity-80"
                 >
                   {m.texto}
                 </button>
@@ -62,7 +62,7 @@ export default function Periodo() {
                   aria-label="Excluir movimentação"
                   className="shrink-0 cursor-pointer rounded-full text-red-500/80 hover:opacity-80"
                 >
-                  <Trash2 size={20} />
+                  <IconeExcluir size={20} />
                 </button>
               </li>
             ))}
@@ -97,7 +97,7 @@ export default function Periodo() {
 function BotaoVoltar() {
   return (
     <Link to="/" aria-label="Voltar" className="-ml-1.5 mb-5 inline-flex self-start rounded-full p-1 hover:opacity-80">
-      <ChevronLeft size={26} />
+      <IconeVoltar />
     </Link>
   )
 }

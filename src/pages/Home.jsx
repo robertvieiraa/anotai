@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { IconeAdicionar } from '../components/Icones'
 import { usePeriodos } from '../hooks/usePeriodos'
 import PeriodoCard from '../components/PeriodoCard'
 import PeriodoModal from '../components/PeriodoModal'
@@ -50,7 +50,7 @@ export default function Home() {
         aria-label="Criar período"
         className="sticky bottom-6 z-20 mt-auto flex shrink-0 self-end size-14 cursor-pointer items-center justify-center rounded-full bg-brand shadow-lg transition hover:opacity-80"
       >
-        <Plus size={30} strokeWidth={1.75} />
+        <IconeAdicionar />
       </button>
 
       {modal && (

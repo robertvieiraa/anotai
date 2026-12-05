@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { X } from 'lucide-react'
+import { IconeFechar } from './Icones'
 
 export default function Modal({ title, submitLabel, submitDisabled, danger, onSubmit, onClose, children }) {
   useEffect(() => {
@@ -40,7 +40,7 @@ export default function Modal({ title, submitLabel, submitDisabled, danger, onSu
         <div className="mb-4 flex items-center justify-between">
           <h2 id="modal-title" className="text-lg leading-[23px] font-medium">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Fechar" className="cursor-pointer text-white/90 hover:opacity-80">
-            <X size={22} />
+            <IconeFechar />
           </button>
         </div>
         {children}
