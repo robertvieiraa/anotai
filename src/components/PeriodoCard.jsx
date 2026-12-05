@@ -2,6 +2,34 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { EllipsisVertical, Pencil, Trash2 } from 'lucide-react'
 
+const ITENS_PREVIEW = 6
+
+// Miniatura da capa: as movimentações mais recentes, sumindo num degradê embaixo.
+function PreviewMovimentacoes({ movimentacoes }) {
+  if (movimentacoes.length === 0) {
+    return (
+      <span className="absolute inset-0 flex items-center justify-center p-3 text-center text-xs text-white/40">
+        Nenhuma movimentação
+      </span>
+    )
+  }
+
+  const recentes = movimentacoes.slice(-ITENS_PREVIEW).reverse()
+
+  return (
+    <>
+      <ul aria-hidden="true" className="space-y-1.5 p-3 text-[11px] leading-tight text-white/75">
+        {recentes.map((m) => (
+          <li key={m.id} className="truncate">
+            {m.texto}
+          </li>
+        ))}
+      </ul>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-card to-transparent" />
+    </>
+  )
+}
+
 export default function PeriodoCard({ periodo, onEditar, onExcluir }) {
   const [menuAberto, setMenuAberto] = useState(false)
   const menuRef = useRef(null)
@@ -27,9 +55,11 @@ export default function PeriodoCard({ periodo, onEditar, onExcluir }) {
     <div>
       <Link
         to={`/periodos/${periodo.id}`}
-        className="block aspect-square rounded-2xl bg-card transition hover:brightness-110"
+        className="relative block aspect-square overflow-hidden rounded-2xl bg-card transition hover:brightness-110"
         aria-label={`Abrir ${periodo.nome}`}
-      />
+      >
+        <PreviewMovimentacoes movimentacoes={periodo.movimentacoes} />
+      </Link>
       <div className="mt-2 flex items-center justify-between gap-2">
         <Link to={`/periodos/${periodo.id}`} className="truncate">
           {periodo.nome}
@@ -44,7 +74,7 @@ export default function PeriodoCard({ periodo, onEditar, onExcluir }) {
             <EllipsisVertical size={18} />
           </button>
           {menuAberto && (
-            <div className="absolute right-0 bottom-full z-10 mb-1 w-28 rounded-lg border border-white/15 bg-surface py-1 shadow-lg">
+            <div className="absolute right-0 bottom-full z-10 mb-1 w-28 rounded-lg border border-white/15 overflow-hidden bg-surface shadow-lg">
               <button
                 onClick={acao(onEditar)}
                 className="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-sm hover:bg-white/5"

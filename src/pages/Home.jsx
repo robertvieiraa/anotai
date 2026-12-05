@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react'
 import { usePeriodos } from '../hooks/usePeriodos'
 import PeriodoCard from '../components/PeriodoCard'
 import PeriodoModal from '../components/PeriodoModal'
+import ConfirmarExclusaoModal from '../components/ConfirmarExclusaoModal'
 import Footer from '../components/Footer'
 
 function saudacao() {
@@ -16,6 +17,7 @@ export default function Home() {
   const { periodos, criar, editar, excluir } = usePeriodos()
   // null = fechado | { modo: 'criar' } | { modo: 'editar', periodo }
   const [modal, setModal] = useState(null)
+  const [excluindoId, setExcluindoId] = useState(null)
 
   const handleSubmit = (nome) => {
     if (modal.modo === 'editar') editar(modal.periodo.id, nome)
@@ -37,7 +39,7 @@ export default function Home() {
               key={p.id}
               periodo={p}
               onEditar={() => setModal({ modo: 'editar', periodo: p })}
-              onExcluir={() => excluir(p.id)}
+              onExcluir={() => setExcluindoId(p.id)}
             />
           ))}
         </div>
@@ -57,6 +59,16 @@ export default function Home() {
           submitLabel={modal.modo === 'editar' ? 'Salvar' : 'Criar'}
           onSubmit={handleSubmit}
           onClose={() => setModal(null)}
+        />
+      )}
+
+      {excluindoId && (
+        <ConfirmarExclusaoModal
+          onConfirm={() => {
+            excluir(excluindoId)
+            setExcluindoId(null)
+          }}
+          onClose={() => setExcluindoId(null)}
         />
       )}
     </main>

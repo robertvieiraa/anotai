@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import { ChevronLeft, Plus, Trash2 } from 'lucide-react'
 import { usePeriodos } from '../hooks/usePeriodos'
 import MovimentacaoModal from '../components/MovimentacaoModal'
+import ConfirmarExclusaoModal from '../components/ConfirmarExclusaoModal'
 
 export default function Periodo() {
   const { id } = useParams()
@@ -10,6 +11,7 @@ export default function Periodo() {
   const periodo = periodos.find((p) => p.id === id)
   // null = fechado | { modo: 'adicionar' } | { modo: 'editar', mov }
   const [modal, setModal] = useState(null)
+  const [excluindoId, setExcluindoId] = useState(null)
 
   if (!periodo) {
     return (
@@ -56,7 +58,7 @@ export default function Periodo() {
                   {m.texto}
                 </button>
                 <button
-                  onClick={() => excluirMovimentacao(periodo.id, m.id)}
+                  onClick={() => setExcluindoId(m.id)}
                   aria-label="Excluir movimentação"
                   className="shrink-0 cursor-pointer rounded-full p-1 text-red-500/80 hover:bg-white/10 hover:text-red-500"
                 >
@@ -78,13 +80,23 @@ export default function Periodo() {
           onClose={() => setModal(null)}
         />
       )}
+
+      {excluindoId && (
+        <ConfirmarExclusaoModal
+          onConfirm={() => {
+            excluirMovimentacao(periodo.id, excluindoId)
+            setExcluindoId(null)
+          }}
+          onClose={() => setExcluindoId(null)}
+        />
+      )}
     </main>
   )
 }
 
 function BotaoVoltar() {
   return (
-    <Link to="/" aria-label="Voltar" className="-ml-1.5 mb-3 inline-flex rounded-full p-1 hover:bg-white/10">
+    <Link to="/" aria-label="Voltar" className="-ml-1.5 mb-3 inline-flex self-start rounded-full p-1 hover:bg-white/10">
       <ChevronLeft size={26} />
     </Link>
   )
