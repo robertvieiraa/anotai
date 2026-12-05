@@ -27,13 +27,13 @@ export default function Home() {
 
   return (
     <>
-    <main className="flex min-h-screen flex-col px-5 pt-8 pb-28">
+    <main className="flex min-h-screen flex-col px-5 pt-8 pb-6">
       <h1 className="text-3xl">{saudacao()}</h1>
 
       {periodos.length === 0 ? (
         <p className="flex flex-1 items-center justify-center text-white/70">Nenhum período criado ainda</p>
       ) : (
-        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5">
+        <div className="mt-8 mb-6 grid grid-cols-2 gap-x-4 gap-y-5">
           {periodos.map((p) => (
             <PeriodoCard
               key={p.id}
@@ -48,7 +48,7 @@ export default function Home() {
       <button
         onClick={() => setModal({ modo: 'criar' })}
         aria-label="Criar período"
-        className="fixed right-[max(1.25rem,calc(50%-195px+1.25rem))] bottom-6 flex size-14 cursor-pointer items-center justify-center rounded-full bg-brand shadow-lg transition hover:brightness-110"
+        className="sticky bottom-6 z-20 mt-auto flex shrink-0 self-end size-14 cursor-pointer items-center justify-center rounded-full bg-brand shadow-lg transition hover:brightness-110"
       >
         <Plus size={30} strokeWidth={1.75} />
       </button>

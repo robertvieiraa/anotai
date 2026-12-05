@@ -8,6 +8,18 @@ export default function Modal({ title, submitLabel, submitDisabled, danger, onSu
     return () => document.removeEventListener('keydown', onKey)
   }, [onClose])
 
+  // Trava a rolagem da página enquanto o modal está aberto
+  useEffect(() => {
+    const { overflow, paddingRight } = document.body.style
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth
+    document.body.style.overflow = 'hidden'
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`
+    return () => {
+      document.body.style.overflow = overflow
+      document.body.style.paddingRight = paddingRight
+    }
+  }, [])
+
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!submitDisabled) onSubmit()
@@ -23,7 +35,7 @@ export default function Modal({ title, submitLabel, submitDisabled, danger, onSu
         aria-modal="true"
         aria-labelledby="modal-title"
         onSubmit={handleSubmit}
-        className="w-full max-w-sm rounded-3xl bg-dialog px-5 pt-6 pb-5"
+        className="w-[320px] max-w-full rounded-[20px] bg-dialog px-5 pt-6 pb-5"
       >
         <div className="mb-4 flex items-center justify-between">
           <h2 id="modal-title" className="text-lg">{title}</h2>

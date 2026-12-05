@@ -28,7 +28,7 @@ export default function Footer() {
         </a>
       </div>
       <p className="mt-4 text-sm">
-        <span className="text-brand">Anotai</span>. Desenvolvido por Robert Vieira.
+        <span className="text-brand">Anotaí</span>. Desenvolvido por Robert Vieira.
       </p>
     </footer>
   )

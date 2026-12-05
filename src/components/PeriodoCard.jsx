@@ -4,6 +4,9 @@ import { EllipsisVertical, Pencil, Trash2 } from 'lucide-react'
 
 const ITENS_PREVIEW = 6
 
+const formatarData = (iso) =>
+  new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' })
+
 // Miniatura da capa: as movimentações mais recentes, sumindo num degradê embaixo.
 function PreviewMovimentacoes({ movimentacoes }) {
   if (movimentacoes.length === 0) {
@@ -69,21 +72,26 @@ export default function PeriodoCard({ periodo, onEditar, onExcluir }) {
             onClick={() => setMenuAberto((v) => !v)}
             aria-label="Opções"
             aria-expanded={menuAberto}
-            className="-mr-1.5 flex cursor-pointer rounded-full p-1 hover:bg-white/10"
+            className="-mr-1.5 flex cursor-pointer rounded-full p-1"
           >
             <EllipsisVertical size={18} />
           </button>
           {menuAberto && (
-            <div className="absolute right-0 bottom-full z-10 mb-1 w-28 rounded-lg border border-white/15 overflow-hidden bg-surface shadow-lg">
+            <div className="absolute right-0 bottom-full z-10 mb-1 w-[130px] overflow-hidden rounded-lg border border-white/15 bg-surface shadow-lg">
+              {periodo.criadoEm && (
+                <p className="border-b border-white/10 px-3 py-2 text-xs whitespace-nowrap text-white/60">
+                  Criado em {formatarData(periodo.criadoEm)}
+                </p>
+              )}
               <button
                 onClick={acao(onEditar)}
-                className="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-sm hover:bg-white/5"
+                className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm hover:bg-white/5"
               >
                 <Pencil size={15} /> Editar
               </button>
               <button
                 onClick={acao(onExcluir)}
-                className="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-sm text-red-500 hover:bg-white/5"
+                className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm text-red-500 hover:bg-white/5"
               >
                 <Trash2 size={15} /> Excluir
               </button>
