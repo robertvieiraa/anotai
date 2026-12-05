@@ -20,10 +20,10 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/15 px-6 py-6 text-center">
       <div className="flex justify-center gap-3">
-        <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-brand">
+        <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:opacity-80">
           <InstagramIcon />
         </a>
-        <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-brand">
+        <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:opacity-80">
           <GithubIcon />
         </a>
       </div>

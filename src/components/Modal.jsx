@@ -38,8 +38,8 @@ export default function Modal({ title, submitLabel, submitDisabled, danger, onSu
         className="w-[320px] max-w-full rounded-[20px] bg-dialog px-5 pt-6 pb-5"
       >
         <div className="mb-4 flex items-center justify-between">
-          <h2 id="modal-title" className="text-lg">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Fechar" className="cursor-pointer text-white/90 hover:text-white">
+          <h2 id="modal-title" className="text-lg leading-[23px] font-medium">{title}</h2>
+          <button type="button" onClick={onClose} aria-label="Fechar" className="cursor-pointer text-white/90 hover:opacity-80">
             <X size={22} />
           </button>
         </div>
@@ -48,7 +48,7 @@ export default function Modal({ title, submitLabel, submitDisabled, danger, onSu
           <button
             type="submit"
             disabled={submitDisabled}
-            className={`cursor-pointer rounded-md px-3.5 py-1.5 text-sm hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 ${danger ? 'bg-red-600' : 'bg-brand'}`}
+            className={`cursor-pointer rounded-md px-3.5 py-1.5 text-sm enabled:hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50 ${danger ? 'bg-[#C92B2B]' : 'bg-brand'}`}
           >
             {submitLabel}
           </button>
@@ -59,4 +59,4 @@ export default function Modal({ title, submitLabel, submitDisabled, danger, onSu
 }
 
 export const inputClass =
-  'w-full rounded-xl border border-white/50 bg-transparent px-3 py-2 text-sm placeholder:text-white/50 focus:border-white focus:outline-none'
+  'w-full rounded-[10px] border border-white/50 bg-transparent px-3 py-[10px] text-sm leading-[18px] placeholder:text-white/50 focus:border-white focus:outline-none'

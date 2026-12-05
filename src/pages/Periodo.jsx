@@ -38,7 +38,7 @@ export default function Periodo() {
         <button
           onClick={() => setModal({ modo: 'adicionar' })}
           aria-label="Anotar movimentação"
-          className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/25 transition hover:bg-white/35"
+          className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/25 transition hover:opacity-80"
         >
           <Plus size={20} />
         </button>
@@ -53,14 +53,14 @@ export default function Periodo() {
               <li key={m.id} className="flex items-center justify-between gap-3 rounded-lg px-3 py-3.5 odd:bg-[#444]/30">
                 <button
                   onClick={() => setModal({ modo: 'editar', mov: m })}
-                  className="min-w-0 flex-1 cursor-pointer text-left text-lg/5 break-words hover:text-white/80"
+                  className="min-w-0 flex-1 cursor-pointer text-left text-lg/5 break-words hover:opacity-80"
                 >
                   {m.texto}
                 </button>
                 <button
                   onClick={() => setExcluindoId(m.id)}
                   aria-label="Excluir movimentação"
-                  className="shrink-0 cursor-pointer rounded-full p-1 text-red-500/80 hover:bg-white/10 hover:text-red-500"
+                  className="shrink-0 cursor-pointer rounded-full text-red-500/80 hover:opacity-80"
                 >
                   <Trash2 size={20} />
                 </button>
@@ -96,7 +96,7 @@ export default function Periodo() {
 
 function BotaoVoltar() {
   return (
-    <Link to="/" aria-label="Voltar" className="-ml-1.5 mb-5 inline-flex self-start rounded-full p-1 hover:bg-white/10">
+    <Link to="/" aria-label="Voltar" className="-ml-1.5 mb-5 inline-flex self-start rounded-full p-1 hover:opacity-80">
       <ChevronLeft size={26} />
     </Link>
   )

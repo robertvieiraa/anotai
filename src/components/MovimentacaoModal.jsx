@@ -28,7 +28,7 @@ export default function MovimentacaoModal({ initialTexto, onSubmit, onClose }) {
     })
   }
 
-  const valido = texto.trim() && texto.trim() !== VALOR_PADRAO.trim()
+  const valido = texto.trim() !== ''
 
   return (
     <Modal
@@ -47,7 +47,7 @@ export default function MovimentacaoModal({ initialTexto, onSubmit, onClose }) {
         className={inputClass}
       />
       {!editando && (
-        <fieldset className="mt-5 text-sm">
+        <fieldset className="mt-5 text-sm leading-[18px]">
           <legend>Exibir valor padrão:</legend>
           <div className="mt-1 flex gap-4 text-xs">
             {[
@@ -60,7 +60,7 @@ export default function MovimentacaoModal({ initialTexto, onSubmit, onClose }) {
                   name="exibir-padrao"
                   checked={exibirPadrao === valor}
                   onChange={() => alterarPadrao(valor)}
-                  className="cursor-pointer accent-white"
+                  className="size-3.5 cursor-pointer appearance-none rounded-full border border-white/60 checked:border-white checked:bg-white checked:shadow-[inset_0_0_0_2px_var(--color-dialog)]"
                 />
                 {label}
               </label>
