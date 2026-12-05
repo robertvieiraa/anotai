@@ -48,12 +48,12 @@ export default function Periodo() {
         <p className="flex flex-1 items-center justify-center text-white/70">Nenhuma movimentação registrada</p>
       ) : (
         <>
-          <ul className="mt-4">
+          <ul className="mt-5">
             {movimentacoes.map((m) => (
-              <li key={m.id} className="flex items-center justify-between gap-3 rounded-md px-3 py-1 odd:bg-white/5">
+              <li key={m.id} className="flex items-center justify-between gap-3 rounded-lg px-3 py-3.5 odd:bg-[#444]/30">
                 <button
                   onClick={() => setModal({ modo: 'editar', mov: m })}
-                  className="min-w-0 flex-1 cursor-pointer py-2 text-left text-sm break-words hover:text-white/80"
+                  className="min-w-0 flex-1 cursor-pointer text-left text-lg/5 break-words hover:text-white/80"
                 >
                   {m.texto}
                 </button>
@@ -62,13 +62,13 @@ export default function Periodo() {
                   aria-label="Excluir movimentação"
                   className="shrink-0 cursor-pointer rounded-full p-1 text-red-500/80 hover:bg-white/10 hover:text-red-500"
                 >
-                  <Trash2 size={16} />
+                  <Trash2 size={20} />
                 </button>
               </li>
             ))}
           </ul>
-          <p className="mx-auto mt-auto max-w-56 pt-10 text-center text-xs text-white/60">
-            Clique na descrição de uma movimentação para editá-la
+          <p className="mt-auto pt-10 text-center text-sm text-white/60">
+            Clique na descrição de uma movimentação<br />para editá-la
           </p>
         </>
       )}
@@ -96,7 +96,7 @@ export default function Periodo() {
 
 function BotaoVoltar() {
   return (
-    <Link to="/" aria-label="Voltar" className="-ml-1.5 mb-3 inline-flex self-start rounded-full p-1 hover:bg-white/10">
+    <Link to="/" aria-label="Voltar" className="-ml-1.5 mb-5 inline-flex self-start rounded-full p-1 hover:bg-white/10">
       <ChevronLeft size={26} />
     </Link>
   )
