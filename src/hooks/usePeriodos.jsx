@@ -38,10 +38,10 @@ export function PeriodosProvider({ children }) {
       movimentacoes: p.movimentacoes.map((m) => (m.id === movId ? { ...m, texto } : m)),
     }))
 
-  const excluirMovimentacao = (periodoId, movId) =>
+  const excluirMovimentacoes = (periodoId, movIds) =>
     atualizarPeriodo(periodoId, (p) => ({
       ...p,
-      movimentacoes: p.movimentacoes.filter((m) => m.id !== movId),
+      movimentacoes: p.movimentacoes.filter((m) => !movIds.includes(m.id)),
     }))
 
   return (
@@ -53,7 +53,7 @@ export function PeriodosProvider({ children }) {
         excluir,
         adicionarMovimentacao,
         editarMovimentacao,
-        excluirMovimentacao,
+        excluirMovimentacoes,
       }}
     >
       {children}

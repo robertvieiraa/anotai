@@ -2,34 +2,25 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { IconeEditar, IconeExcluir, IconeMais } from './Icones'
 
-const ITENS_PREVIEW = 6
+const ITENS_PREVIEW = 7
 
 const formatarData = (iso) =>
   new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' })
 
-// Miniatura da capa: as movimentações mais recentes, sumindo num degradê embaixo.
+// Miniatura da capa: as movimentações mais recentes.
 function PreviewMovimentacoes({ movimentacoes }) {
-  if (movimentacoes.length === 0) {
-    return (
-      <span className="absolute inset-0 flex items-center justify-center p-3 text-center text-xs text-white/40">
-        Nenhuma movimentação
-      </span>
-    )
-  }
+  if (movimentacoes.length === 0) return null
 
   const recentes = movimentacoes.slice(-ITENS_PREVIEW).reverse()
 
   return (
-    <>
-      <ul aria-hidden="true" className="space-y-1.5 p-3 text-[11px] leading-tight text-white/75">
-        {recentes.map((m) => (
-          <li key={m.id} className="truncate">
-            {m.texto}
-          </li>
-        ))}
-      </ul>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-surface to-transparent" />
-    </>
+    <ul aria-hidden="true" className="space-y-1.5 p-3 text-[11px] leading-tight text-white/75">
+      {recentes.map((m) => (
+        <li key={m.id} className="truncate">
+          {m.texto}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -58,7 +49,7 @@ export default function PeriodoCard({ periodo, onEditar, onExcluir }) {
     <div>
       <Link
         to={`/periodos/${periodo.id}`}
-        className="relative block aspect-square overflow-hidden rounded-2xl border border-white/50 transition hover:opacity-80"
+        className="relative block aspect-square overflow-hidden rounded-2xl border border-white/20 bg-[#181818] transition hover:opacity-80"
         aria-label={`Abrir ${periodo.nome}`}
       >
         <PreviewMovimentacoes movimentacoes={periodo.movimentacoes} />

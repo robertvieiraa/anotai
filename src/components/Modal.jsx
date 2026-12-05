@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { IconeFechar } from './Icones'
 
-export default function Modal({ title, submitLabel, submitDisabled, danger, onSubmit, onClose, children }) {
+export default function Modal({ title, submitLabel, cancelLabel, submitDisabled, danger, onSubmit, onClose, children }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose()
     document.addEventListener('keydown', onKey)
@@ -44,7 +44,16 @@ export default function Modal({ title, submitLabel, submitDisabled, danger, onSu
           </button>
         </div>
         {children}
-        <div className="mt-6 flex justify-center">
+        <div className="mt-6 flex justify-center gap-3">
+          {cancelLabel && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="cursor-pointer rounded-md border border-white/50 px-3.5 py-1.5 text-sm hover:opacity-80"
+            >
+              {cancelLabel}
+            </button>
+          )}
           <button
             type="submit"
             disabled={submitDisabled}
@@ -59,4 +68,4 @@ export default function Modal({ title, submitLabel, submitDisabled, danger, onSu
 }
 
 export const inputClass =
-  'w-full rounded-[10px] border border-white/50 bg-transparent px-3 py-[10px] text-sm leading-[18px] placeholder:text-white/50 focus:border-white focus:outline-none'
+  'w-full rounded-[10px] border border-white/50 bg-transparent px-3 py-[10px] text-base leading-5 placeholder:text-white/50 focus:border-white focus:outline-none'
