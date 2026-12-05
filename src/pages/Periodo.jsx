@@ -36,6 +36,10 @@ export default function Periodo() {
   const alternarSelecao = (movId) =>
     setSelecionadas((prev) => (prev.includes(movId) ? prev.filter((i) => i !== movId) : [...prev, movId]))
 
+  const todasSelecionadas = movimentacoes.length > 0 && selecionadas.length === movimentacoes.length
+
+  const alternarTudo = () => setSelecionadas(todasSelecionadas ? [] : movimentacoes.map((m) => m.id))
+
   const sairDaSelecao = () => {
     setSelecionando(false)
     setSelecionadas([])
@@ -44,12 +48,22 @@ export default function Periodo() {
   return (
     <main className="flex min-h-screen flex-col px-4 pt-8 pb-6">
       <BotaoVoltar />
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="truncate text-[28px] leading-[35px]">{periodo.nome}</h1>
+      <div className="flex min-h-[35px] items-center justify-between gap-3">
+        {!selecionando && <h1 className="truncate text-[28px] leading-[35px]">{periodo.nome}</h1>}
         {selecionando ? (
-          <button onClick={sairDaSelecao} className="shrink-0 cursor-pointer text-sm text-white/80 hover:opacity-80">
-            Cancelar
-          </button>
+          <div className="flex flex-1 items-center justify-between gap-4">
+            {movimentacoes.length > 0 && (
+              <button
+                onClick={alternarTudo}
+                className="cursor-pointer text-base text-white/80 hover:opacity-80"
+              >
+                {todasSelecionadas ? 'Desmarcar tudo' : 'Selecionar tudo'}
+              </button>
+            )}
+            <button onClick={sairDaSelecao} className="ml-auto cursor-pointer text-base text-white/80 hover:opacity-80">
+              Cancelar
+            </button>
+          </div>
         ) : (
           <MenuOpcoes onDeletarMovimentacoes={() => setSelecionando(true)} />
         )}
@@ -97,7 +111,7 @@ export default function Periodo() {
               )
             })}
           </ul>
-          <p className={`mt-auto pt-10 text-center text-sm text-white/60 ${selecionando ? 'invisible' : ''}`}>
+          <p className={`mt-5 mb-auto text-center text-sm text-white/60 ${selecionando ? 'invisible' : ''}`}>
             Clique na descrição de uma movimentação<br />para editá-la
           </p>
         </>
@@ -132,7 +146,7 @@ export default function Periodo() {
 
       {confirmandoExclusao && (
         <ConfirmarExclusaoModal
-          title="Deseja deletar as movimentações selecionadas?"
+          title="Deseja excluir esses itens?"
           onConfirm={() => {
             excluirMovimentacoes(periodo.id, selecionadas)
             sairDaSelecao()
