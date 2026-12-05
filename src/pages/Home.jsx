@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react'
 import { usePeriodos } from '../hooks/usePeriodos'
 import PeriodoCard from '../components/PeriodoCard'
 import PeriodoModal from '../components/PeriodoModal'
+import Footer from '../components/Footer'
 
 function saudacao() {
   const h = new Date().getHours()
@@ -23,6 +24,7 @@ export default function Home() {
   }
 
   return (
+    <>
     <main className="flex min-h-screen flex-col px-5 pt-8 pb-28">
       <h1 className="text-3xl">{saudacao()}</h1>
 
@@ -58,5 +60,7 @@ export default function Home() {
         />
       )}
     </main>
+    <Footer />
+    </>
   )
 }

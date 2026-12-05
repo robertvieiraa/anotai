@@ -13,9 +13,8 @@ const GithubIcon = () => (
   </svg>
 )
 
-// TODO: trocar pelos links reais
-const INSTAGRAM_URL = 'https://instagram.com/'
-const GITHUB_URL = 'https://github.com/'
+const INSTAGRAM_URL = 'https://www.instagram.com/robertv.dev/'
+const GITHUB_URL = 'https://github.com/robertvieiraa/'
 
 export default function Footer() {
   return (
