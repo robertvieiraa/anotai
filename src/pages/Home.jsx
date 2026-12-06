@@ -28,16 +28,17 @@ export default function Home() {
   return (
     <>
     <main className="flex min-h-screen flex-col px-5 pt-8 pb-6">
-      <h1 className="text-3xl">{saudacao()}</h1>
+      <h1 className="animate-appear text-3xl" style={{ animationDuration: '0.8s' }}>{saudacao()}</h1>
 
       {periodos.length === 0 ? (
-        <p className="flex flex-1 items-center justify-center text-white/70">Nenhum período criado ainda</p>
+        <p className="flex flex-1 items-center justify-center text-white/70">Nenhum período criado ainda.</p>
       ) : (
         <div className="mt-8 mb-6 grid grid-cols-2 gap-x-4 gap-y-5">
-          {periodos.map((p) => (
+          {periodos.map((p, i) => (
             <PeriodoCard
               key={p.id}
               periodo={p}
+              delay={100 + i * 60}
               onEditar={() => setModal({ modo: 'editar', periodo: p })}
               onExcluir={() => setExcluindoId(p.id)}
             />

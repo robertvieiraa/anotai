@@ -67,12 +67,12 @@ export default function Periodo() {
             </button>
           </div>
         ) : (
-          <MenuOpcoes onDeletarMovimentacoes={() => setSelecionando(true)} />
+          <MenuOpcoes onDeletarMovimentacoes={() => setSelecionando(true)} podeExcluir={movimentacoes.length > 0} />
         )}
       </div>
 
       {movimentacoes.length === 0 ? (
-        <p className="flex flex-1 items-center justify-center text-white/70">Nenhuma movimentação registrada</p>
+        <p className="flex flex-1 items-center justify-center text-white/70">Clique em "+" para adicionar uma movimentação.</p>
       ) : (
         <>
           <ul className="mt-5">
@@ -161,7 +161,7 @@ export default function Periodo() {
   )
 }
 
-function MenuOpcoes({ onDeletarMovimentacoes }) {
+function MenuOpcoes({ onDeletarMovimentacoes, podeExcluir }) {
   const [aberto, setAberto] = useState(false)
   const ref = useRef(null)
 
@@ -194,7 +194,8 @@ function MenuOpcoes({ onDeletarMovimentacoes }) {
               setAberto(false)
               onDeletarMovimentacoes()
             }}
-            className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm whitespace-nowrap text-red-500 hover:opacity-80"
+            disabled={!podeExcluir}
+            className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm whitespace-nowrap text-red-500 hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <IconeExcluir size={16} /> Excluir
           </button>

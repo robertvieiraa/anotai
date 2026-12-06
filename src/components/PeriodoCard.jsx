@@ -24,7 +24,7 @@ function PreviewMovimentacoes({ movimentacoes }) {
   )
 }
 
-export default function PeriodoCard({ periodo, onEditar, onExcluir }) {
+export default function PeriodoCard({ periodo, delay = 0, onEditar, onExcluir }) {
   const [menuAberto, setMenuAberto] = useState(false)
   const menuRef = useRef(null)
 
@@ -46,7 +46,7 @@ export default function PeriodoCard({ periodo, onEditar, onExcluir }) {
   }
 
   return (
-    <div>
+    <div className="animate-appear" style={{ animationDelay: `${delay}ms` }}>
       <Link
         to={`/periodos/${periodo.id}`}
         className="relative block aspect-square overflow-hidden rounded-2xl border border-white/20 bg-[#181818] transition hover:opacity-80"

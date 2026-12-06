@@ -6,6 +6,22 @@
   --color-card: #454545;
   --color-dialog: #141414;
   --color-brand: #a565e5;
+
+  /* "backwards": fica invisível durante o delay e não deixa transform residual depois */
+  --animate-appear: appear 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-appear {
+    animation: none;
+  }
 }
 
 body {
