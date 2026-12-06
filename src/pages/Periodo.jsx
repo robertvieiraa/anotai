@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { IconeAdicionar, IconeExcluir, IconeMais, IconeVoltar } from '../components/Icones'
+import { IconeAdicionar, IconeExcluir, IconeFechar, IconeMais, IconeSelecionarTudo, IconeVoltar } from '../components/Icones'
 import { usePeriodos } from '../hooks/usePeriodos'
 import MovimentacaoModal from '../components/MovimentacaoModal'
 import ConfirmarExclusaoModal from '../components/ConfirmarExclusaoModal'
@@ -55,12 +55,14 @@ export default function Periodo() {
             {movimentacoes.length > 0 && (
               <button
                 onClick={alternarTudo}
-                className="cursor-pointer text-base text-white/80 hover:opacity-80"
+                className="flex cursor-pointer items-center gap-2 text-base text-white/80 hover:opacity-80"
               >
+                <IconeSelecionarTudo />
                 {todasSelecionadas ? 'Desmarcar tudo' : 'Selecionar tudo'}
               </button>
             )}
-            <button onClick={sairDaSelecao} className="ml-auto cursor-pointer text-base text-white/80 hover:opacity-80">
+            <button onClick={sairDaSelecao} className="ml-auto flex cursor-pointer items-center gap-1.5 text-base text-white/80 hover:opacity-80">
+              <IconeFechar size={20} />
               Cancelar
             </button>
           </div>
@@ -122,7 +124,7 @@ export default function Periodo() {
           onClick={() => setConfirmandoExclusao(true)}
           disabled={selecionadas.length === 0}
           aria-label="Excluir movimentações selecionadas"
-          className="sticky bottom-6 z-20 mt-6 flex shrink-0 self-end size-14 cursor-pointer items-center justify-center rounded-full bg-red-500 shadow-lg transition hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40"
+          className="sticky bottom-6 z-20 mt-6 flex shrink-0 self-end size-12 cursor-pointer items-center justify-center rounded-full bg-[#C92B2B]/25 text-[#E5484D] shadow-lg transition hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <IconeExcluir size={26} />
         </button>
@@ -130,9 +132,9 @@ export default function Periodo() {
         <button
           onClick={() => setModal({ modo: 'adicionar' })}
           aria-label="Anotar movimentação"
-          className="sticky bottom-6 z-20 mt-6 flex shrink-0 self-end size-14 cursor-pointer items-center justify-center rounded-full bg-brand shadow-lg transition hover:opacity-80"
+          className="sticky bottom-6 z-20 mt-6 flex shrink-0 self-end size-12 cursor-pointer items-center justify-center rounded-full bg-[#444] shadow-lg transition hover:opacity-80"
         >
-          <IconeAdicionar />
+          <IconeAdicionar size={26} />
         </button>
       )}
 
