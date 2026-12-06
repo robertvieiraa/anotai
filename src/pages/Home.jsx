@@ -33,7 +33,7 @@ export default function Home() {
       {periodos.length === 0 ? (
         <p className="flex flex-1 items-center justify-center text-white/70">Nenhum período criado ainda.</p>
       ) : (
-        <div className="mt-8 mb-6 grid grid-cols-2 gap-x-4 gap-y-5">
+        <div className="mt-8 mb-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 gap-y-5">
           {periodos.map((p, i) => (
             <PeriodoCard
               key={p.id}

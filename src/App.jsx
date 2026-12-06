@@ -6,7 +6,7 @@ import Periodo from './pages/Periodo'
 function App() {
   return (
     <PeriodosProvider>
-      <div className="mx-auto min-h-screen w-full max-w-[390px]">
+      <div className="mx-auto min-h-screen w-full max-w-[390px] sm:max-w-[1200px]">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/periodos/:id" element={<Periodo />} />

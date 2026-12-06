@@ -72,7 +72,7 @@ export default function Periodo() {
       </div>
 
       {movimentacoes.length === 0 ? (
-        <p className="flex flex-1 items-center justify-center text-white/70">Clique em "+" para adicionar uma movimentação.</p>
+        <p className="flex flex-1 items-center justify-center text-white/70">Clique em "+" para criar uma movimentação.</p>
       ) : (
         <>
           <ul className="mt-5">
